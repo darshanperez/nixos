@@ -153,7 +153,7 @@
 		shellAliases = {
 			update = "sudo nixos-rebuild switch --flake ~/nixos";
 			update-flake = "nix flake update --flake ~/nixos";
-			connect = "ssh axolt@REDACTED_IP";
+			connect = "ssh -i ~/.ssh/dash-server axolt@REDACTED_IP";
 		};
 	};
 
