@@ -149,6 +149,7 @@
 
 		shellAliases = {
 			update = "sudo nixos-rebuild switch --flake ~/nixos";
+			connect = "ssh axolt@REDACTED_IP";
 		};
 	};
 
