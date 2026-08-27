@@ -211,6 +211,8 @@
           hostname = "REDACTED_IP";
           user = "darsh";
           port = 22;
+          identityFile = "~/.ssh/ifc-server";
+          identitiesOnly = true;
         };
       };
     };
