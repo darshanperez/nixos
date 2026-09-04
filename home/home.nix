@@ -211,10 +211,25 @@
           hostname = "REDACTED_IP";
           user = "darsh";
           port = 22;
-          identityFile = "~/.ssh/ifc-server";
           identitiesOnly = true;
           IPQoS = "none";
           ObscureKeystrokeTiming = "no";
+          identityFile = "~/.ssh/ifc-server";
+        };
+
+
+        "windows-vpn" = {
+          hostname = "REDACTED_IP";
+          user = "darsh";
+          identityFile = "~/.ssh/ifc-server";
+        };
+
+        "sia-remoto" = {
+          hostname = "REDACTED_IP";
+          user = "darsh";
+          port = 22;
+          ProxyJump = "windows-vpn";
+          identityFile = "~/.ssh/ifc-server";
         };
       };
     };
