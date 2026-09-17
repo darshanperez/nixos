@@ -232,6 +232,11 @@
           ProxyJump = "windows-vpn";
           identityFile = "~/.ssh/ifc-server";
         };
+
+        "kali" = {
+          hostname = "REDACTED_IP";
+          user = "axolt";
+        };
       };
     };
 
