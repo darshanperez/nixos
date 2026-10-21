@@ -218,6 +218,19 @@
           identityFile = "~/.ssh/ifc-server";
         };
 
+        "babel" = {
+          hostname = "REDACTED_IP";
+          user = "dash";
+          port = 22;
+          identityFile = "~/.ssh/ifc-server";
+        };
+      
+        "hades" = {
+          hostname = "REDACTED_IP";
+          user = "aaronl";
+          port = 22;
+          identityFile = "~/.ssh/ifc-server";
+        };
 
         "windows-vpn" = {
           hostname = "REDACTED_IP";
