@@ -193,8 +193,8 @@
         enable = true;
         settings = {
             init.defaultBranch = "main";
-			user.name = "AxoltDash";
-			user.email = "darshan@ciencias.unam.mx";
+			user.name = "darshanperez";
+			user.email = "darshan.dev@proton.me";
 		};
     };
 

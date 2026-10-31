@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "portsupdated";
+  system.nixos.label = "ssh";
 # ======================
 
   imports =
