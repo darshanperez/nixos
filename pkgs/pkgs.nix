@@ -37,6 +37,8 @@
     # Screen
     grim
     slurp
+    satty
+    hyprpicker
     tesseract
 
     # Recording

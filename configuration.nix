@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "ssh";
+  system.nixos.label = "satty_hyprpicker";
 # ======================
 
   imports =
