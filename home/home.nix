@@ -250,6 +250,23 @@
           hostname = "REDACTED_IP";
           user = "axolt";
         };
+
+        "platy-local" = {
+          hostname = "REDACTED_IP";
+          user = "dash";
+          identityFile = "~/.ssh/platy";
+          identitiesOnly = true;
+          addKeysToAgent = true;
+        };
+
+        "platy-ai" = {
+          hostname = "REDACTED_HOST";
+          user = "dash";
+          identityFile = "~/.ssh/platy";
+          identitiesOnly = true;
+          addKeysToAgent = true;
+        };
+
       };
     };
 

@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "satty_hyprpicker";
+  system.nixos.label = "tailscale";
 # ======================
 
   imports =
@@ -105,6 +105,7 @@
       gamescopeSession.enable = true;
   };
   programs.gamemode.enable = true;
+  programs.gamescope.enable = true;
 
   environment.sessionVariables = {
     STEAM_EXTRA_COMPAT_TOOLS_PATHS = "/home/axolt/.steam/root/compatibilitytools.d";
@@ -133,6 +134,9 @@
 
 # Gnome Keyring
   services.gnome.gnome-keyring.enable = true;
+
+# Tiailscale
+  services.tailscale.enable = true;
 
 # VIRTUALIZATION
   virtualisation.libvirtd = {
