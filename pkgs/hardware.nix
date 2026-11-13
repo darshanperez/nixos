@@ -102,7 +102,7 @@
     # NETWORK =--------------------------=
 
     networking.networkmanager.enable = true;
-	networking.networkmanager.wifi.powersave = false;
+	  networking.networkmanager.wifi.powersave = false;
 
     time.timeZone = "America/Regina";
     services.timesyncd.enable = true;

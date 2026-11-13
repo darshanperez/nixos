@@ -5,7 +5,8 @@
 
 {
   imports =
-    [ (modulesPath + "/installer/scan/not-detected.nix")
+    [ 
+      (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
   boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
@@ -24,8 +25,9 @@
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
-  swapDevices =
-    [ { device = "/dev/disk/by-uuid/6fc1d6d9-4639-4f1d-8150-105a5ebc1eb8"; }
+  swapDevices = 
+    [ 
+      { device = "/dev/disk/by-uuid/6fc1d6d9-4639-4f1d-8150-105a5ebc1eb8"; }
     ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking

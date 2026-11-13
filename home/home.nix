@@ -189,136 +189,134 @@
 	};
 
 	# GIT =-------------------------------------------------=
-    programs.git = {
-        enable = true;
-        settings = {
-            init.defaultBranch = "main";
-			user.name = "darshanperez";
-			user.email = "darshan.dev@proton.me";
-		};
+  programs.git = {
+    enable = true;
+    settings = {
+      init.defaultBranch = "main";
+      user.name = "darshanperez";
+      user.email = "darshan.dev@proton.me";
     };
+  };
 
-    programs.ssh = {
-      enable = true;
-      enableDefaultConfig = false;
-      settings = {
-        "github.com" = {
-          hostname = "github.com";
-          user = "git";
-          identityFile = "~/.ssh/id_ed25519";
-        };
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings = {
+      "github.com" = {
+        hostname = "github.com";
+        user = "git";
+        identityFile = "~/.ssh/id_ed25519";
+      };
 
-        "sia" = {
-          hostname = "REDACTED_IP";
-          user = "darsh";
-          port = 22;
-          identitiesOnly = true;
-          IPQoS = "none";
-          ObscureKeystrokeTiming = "no";
-          identityFile = "~/.ssh/ifc-server";
-        };
+      "sia" = {
+        hostname = "REDACTED_IP";
+        user = "darsh";
+        port = 22;
+        identitiesOnly = true;
+        IPQoS = "none";
+        ObscureKeystrokeTiming = "no";
+        identityFile = "~/.ssh/ifc-server";
+      };
 
-        "babel" = {
-          hostname = "REDACTED_IP";
-          user = "dash";
-          port = 22;
-          identityFile = "~/.ssh/ifc-server";
-        };
-      
-        "hades" = {
-          hostname = "REDACTED_IP";
-          user = "aaronl";
-          port = 22;
-          identityFile = "~/.ssh/ifc-server";
-        };
+      "babel" = {
+        hostname = "REDACTED_IP";
+        user = "dash";
+        port = 22;
+        identityFile = "~/.ssh/ifc-server";
+      };
+    
+      "hades" = {
+        hostname = "REDACTED_IP";
+        user = "aaronl";
+        port = 22;
+        identityFile = "~/.ssh/ifc-server";
+      };
 
-        "windows-vpn" = {
-          hostname = "REDACTED_IP";
-          user = "darsh";
-          identityFile = "~/.ssh/ifc-server";
-        };
+      "windows-vpn" = {
+        hostname = "REDACTED_IP";
+        user = "darsh";
+        identityFile = "~/.ssh/ifc-server";
+      };
 
-        "sia-remoto" = {
-          hostname = "REDACTED_IP";
-          user = "darsh";
-          port = 22;
-          ProxyJump = "windows-vpn";
-          identityFile = "~/.ssh/ifc-server";
-        };
+      "sia-remoto" = {
+        hostname = "REDACTED_IP";
+        user = "darsh";
+        port = 22;
+        ProxyJump = "windows-vpn";
+        identityFile = "~/.ssh/ifc-server";
+      };
 
-        "kali" = {
-          hostname = "REDACTED_IP";
-          user = "axolt";
-        };
+      "kali" = {
+        hostname = "REDACTED_IP";
+        user = "axolt";
+      };
 
-        "platy-local" = {
-          hostname = "REDACTED_IP";
-          user = "dash";
-          identityFile = "~/.ssh/platy";
-          identitiesOnly = true;
-          addKeysToAgent = true;
-        };
+      "platy-local" = {
+        hostname = "REDACTED_IP";
+        user = "dash";
+        identityFile = "~/.ssh/platy";
+        identitiesOnly = true;
+        addKeysToAgent = true;
+      };
 
-        "platy-ai" = {
-          hostname = "REDACTED_HOST";
-          user = "dash";
-          identityFile = "~/.ssh/platy";
-          identitiesOnly = true;
-          addKeysToAgent = true;
-        };
-
+      "platy-ai" = {
+        hostname = "REDACTED_HOST";
+        user = "dash";
+        identityFile = "~/.ssh/platy";
+        identitiesOnly = true;
+        addKeysToAgent = true;
       };
     };
+  };
 
-    # THEMES =------------------------------------------------=
-    gtk = {
-        enable = true;
-        theme = {
-            package = pkgs.gruvbox-gtk-theme;
-            name = "Gruvbox-Dark";
-        };
-		gtk4 = {
-			theme = {
-				package = pkgs.gruvbox-gtk-theme;
-				name = "Gruvbox-Dark";
-			};
-		};
-		iconTheme = {
-            package = pkgs.gruvbox-material-gtk-theme;
-            name = "Gruvbox-Material-Dark"; 
-        };
-
+  # THEMES =------------------------------------------------=
+  gtk = {
+    enable = true;
+    theme = {
+      package = pkgs.gruvbox-gtk-theme;
+      name = "Gruvbox-Dark";
     };
-
-    qt = {
-        enable = true;
-        platformTheme.name = "gtk";
-        style.name = "adwaita-dark";
-        style.package = pkgs.adwaita-qt;
+    gtk4 = {
+      theme = {
+        package = pkgs.gruvbox-gtk-theme;
+        name = "Gruvbox-Dark";
+      };
     };
-
-    home.pointerCursor = {
-        package = pkgs.bibata-cursors;
-        name = "Bibata-Modern-Classic";
-        size = 12;
-        hyprcursor = {
-            enable = true;
-            size = 12;
-        };
-        x11.enable = true;
-        gtk.enable = true;
+    iconTheme = {
+      package = pkgs.gruvbox-material-gtk-theme;
+      name = "Gruvbox-Material-Dark"; 
     };
+  };
 
-    xresources.properties = {
-      "Nsxiv.window.background" = "#121110";
-      "Nsxiv.window.foreground" = "#f2e5bc";
-      "Nsxiv.bar.background" = "#222222";
-      "Nsxiv.bar.foreground" = "#f2e5bc";
-      "Nsxiv.mark.foreground" = "#c9a554";
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk";
+    style.name = "adwaita-dark";
+    style.package = pkgs.adwaita-qt;
+  };
+
+  home.pointerCursor = {
+    package = pkgs.bibata-cursors;
+    name = "Bibata-Modern-Classic";
+    size = 12;
+    hyprcursor = {
+      enable = true;
+      size = 12;
     };
+    x11.enable = true;
+    gtk.enable = true;
+  };
+
+  xresources.properties = {
+    "Nsxiv.window.background" = "#121110";
+    "Nsxiv.window.foreground" = "#f2e5bc";
+    "Nsxiv.bar.background" = "#222222";
+    "Nsxiv.bar.foreground" = "#f2e5bc";
+    "Nsxiv.mark.foreground" = "#c9a554";
+  };
 
 	# HOME MANAGER =------------------------------------------
     
-    # Let Home Manager install and manage itself.
-    programs.home-manager.enable = true;
+  # Let Home Manager install and manage itself.
+  programs.home-manager.enable = true;
 }
