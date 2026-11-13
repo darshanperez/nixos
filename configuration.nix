@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "tailscale";
+  system.nixos.label = "localsend";
 # ======================
 
   imports =
@@ -137,6 +137,9 @@
 
 # Tiailscale
   services.tailscale.enable = true;
+
+# LocalSend
+  programs.localsend.enable = true; 
 
 # VIRTUALIZATION
   virtualisation.libvirtd = {
