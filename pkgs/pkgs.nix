@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, pkgs-unstable, lib, ... }:
 
 {
   # PROGRAMS ====================================
@@ -58,7 +58,7 @@
     kitty
     cool-retro-term
     lazygit
-    claude-code
+    pkgs-unstable.claude-code
 
     # Browsers
     brave

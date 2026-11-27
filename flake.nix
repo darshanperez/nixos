@@ -3,6 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
 # Home Manager
@@ -11,25 +12,23 @@
       # url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-# Hyprgrass
-# hyprland.url = "github:hyprwm/Hyprland";
-
-# Zen Browser
-# zen-browser.url = "github:0xc000022070/zen-browser-flake";
   };
 
   outputs = { nixpkgs, home-manager, ... } @ inputs:
     let
-    system = "x86_64-linux";  # Cambia esto si usas otra arquitectura (ej. "aarch64-linux")
+    system = "x86_64-linux";
     pkgs = import nixpkgs {
       inherit system;
-      config.allowUnfree = true;  # Permitir paquetes no libres
+      config.allowUnfree = true;
+    };
+    pkgs-unstable = import inputs.nixpkgs-unstable {
+      inherit system;
+      config.allowUnfree = true;
     };
   in {
     nixosConfigurations."dash" = nixpkgs.lib.nixosSystem {
       inherit system;
-      specialArgs = { inherit inputs; };  # Agregar specialArgs como en el ejemplo
+      specialArgs = { inherit inputs pkgs-unstable; };
         modules = [
         ./configuration.nix
           ./nixos/hardware-configuration.nix

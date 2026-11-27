@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "localsend";
+  system.nixos.label = "claude-code-unstable";
 # ======================
 
   imports =
