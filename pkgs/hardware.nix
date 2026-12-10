@@ -33,6 +33,8 @@
 			RUNTIME_PM_ON_BAT = "auto";
 			# Exclude WiFi Hardware from power management
 			RUNTIME_PM_DRIVER_DENYLIST = "rtw88_8821ce rtw_8821ce";
+			# Don't autosuspend the USB Bluetooth radio (RTL8821CE BT side, 0bda:c829)
+			USB_EXCLUDE_BTUSB = 1;
 		};
 	};
 
@@ -96,6 +98,22 @@
 			}
 			];
 		};
+		# Keep BT sinks open: suspending after silence and re-opening the A2DP
+		# transport makes the headphones emit a click/"pip" when audio resumes.
+		wireplumber.extraConfig.bluetoothNoSuspend = {
+			"monitor.bluez.rules" = [
+			{
+				matches = [
+				{ "node.name" = "~bluez_output.*"; }
+				];
+				actions = {
+					update-props = {
+						"session.suspend-timeout-seconds" = 0;
+					};
+				};
+			}
+			];
+		};
     };
 
 
@@ -148,9 +166,15 @@
     boot = {
         extraModulePackages = with config.boot.kernelPackages; [ xpadneo ];
         extraModprobeConfig = ''
-            options bluetooth disable_ertm=Y
-			options rtw88_8821ce disable_msi=1
-			options rtw_8821ce ant_sel=2
+			# RTL8821CE is a WiFi+BT combo sharing one antenna. WiFi deep power
+			# save (LPS deep) and PCIe ASPM break BT coexistence -> A2DP glitches.
+			options rtw88_core disable_lps_deep=Y
+			options rtw88_pci disable_aspm=Y
+			# Keep the BT USB radio awake while streaming
+			options btusb enable_autosuspend=N
+			# Removed: `bluetooth disable_ertm=Y` (xpadneo doesn't need it on kernel >= 5.12,
+			# and it causes the L2CAP_OPTIONS errors in bluetoothd), `rtw88_8821ce disable_msi`
+			# (wrong module, kernel ignored it) and `rtw_8821ce ant_sel` (module doesn't exist).
         '';
         # connect xbox controller
     };
