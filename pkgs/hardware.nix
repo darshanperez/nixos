@@ -32,7 +32,7 @@
 			RUNTIME_PM_ON_AC = "auto";
 			RUNTIME_PM_ON_BAT = "auto";
 			# Exclude WiFi Hardware from power management
-			RUNTIME_PM_DRIVER_DENYLIST = "rtw88_8821ce rtw_8821ce";
+			RUNTIME_PM_DRIVER_DENYLIST = "rtw88_8821ce";
 			# Don't autosuspend the USB Bluetooth radio (RTL8821CE BT side, 0bda:c829)
 			USB_EXCLUDE_BTUSB = 1;
 		};

@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "claude-code-unstable";
+  system.nixos.label = "bluetoothandvideo-drivers";
 # ======================
 
   imports =
