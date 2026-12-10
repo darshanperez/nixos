@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "bluetoothandvideo-drivers";
+  system.nixos.label = "nix_chanel_disable";
 # ======================
 
   imports =
@@ -21,6 +21,7 @@
     ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.channel.enable = false;
 
 # == ESENTIAL CONFIGURATION ====================================
 
