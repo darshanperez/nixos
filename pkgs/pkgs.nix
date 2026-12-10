@@ -44,7 +44,7 @@
     # Recording
     obs-studio
     obs-studio-plugins.obs-vaapi
-    gst_all_1.gst-vaapi
+    gst_all_1.gst-plugins-bad # reemplaza gst-vaapi (eliminado en GStreamer 1.28)
 
     # CODING =----------------------------------=
     # neovim

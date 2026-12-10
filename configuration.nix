@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "nix_chanel_disable";
+  system.nixos.label = "update-1016-12-09";
 # ======================
 
   imports =

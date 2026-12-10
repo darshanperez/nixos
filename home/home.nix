@@ -283,19 +283,20 @@
       };
     };
     iconTheme = {
-      package = pkgs.gruvbox-material-gtk-theme;
-      name = "Gruvbox-Material-Dark"; 
+      package = pkgs.gruvbox-plus-icons; # gruvbox-material-gtk-theme fue eliminado en 26.11
+      name = "Gruvbox-Plus-Dark";
     };
   };
 
   qt = {
     enable = true;
-    platformTheme.name = "gtk";
+    platformTheme.name = "gtk3";
     style.name = "adwaita-dark";
     style.package = pkgs.adwaita-qt;
   };
 
   home.pointerCursor = {
+    enable = true;
     package = pkgs.bibata-cursors;
     name = "Bibata-Modern-Classic";
     size = 12;

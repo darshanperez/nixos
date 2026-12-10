@@ -41,7 +41,7 @@
     lua51Packages.tiktoken_core # Tokenizer for NVIM LUA
 
     # LATEX =--------------------------------=
-    texlive.combined.scheme-full 
+    texliveFull
 
     # TYPST =--------------------------------=
     typst
