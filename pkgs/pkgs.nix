@@ -59,6 +59,7 @@
     cool-retro-term
     lazygit
     pkgs-unstable.claude-code
+    pkgs-unstable.opencode
 
     # Browsers
     brave
