@@ -245,4 +245,10 @@
     
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+  # Ajustes de git no privados (la identidad va en home/git.nix, fuera de git).
+  programs.git = {
+    enable = true;
+    settings.init.defaultBranch = "main";
+  };
 }
