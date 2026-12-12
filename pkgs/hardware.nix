@@ -147,7 +147,7 @@
 			public = {
 				target = "DROP";
 			};
-			# Bound to the home SSIDs (Mochis-*/Midas-*) via `nmcli connection modify <SSID> connection.zone home`.
+			# Bound to the home SSIDs via `nmcli connection modify <SSID> connection.zone home`.
 			# Fully trusted, same as the old `trustedInterfaces = [ "wlp2s0" ]` behaviour
 			# (needed for Google Cast's stream, which chokes under the "public" zone's
 			# conntrack/DROP filtering), but now scoped to the verified home SSIDs instead

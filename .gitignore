@@ -1,1 +1,3 @@
 home/git.nix
+home/ssh.nix
+scripts/server.env

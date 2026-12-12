@@ -1,6 +1,13 @@
 { system, inputs, config, options, lib, pkgs, ... }:
 
 {
+    # Configuración privada: archivos fuera de git (ver .gitignore).
+    # Al no estar trackeado, el flake no lo ve; se importa por ruta absoluta (--impure).
+    imports = builtins.filter builtins.pathExists [
+      /home/axolt/nixos/home/ssh.nix   # hosts SSH + alias dserver
+      /home/axolt/nixos/home/git.nix   # identidad de git (nombre/email)
+    ];
+
     # Home Manager needs a bit of information about you and the paths it should
     # manage.
     home.username = "axolt";
@@ -181,93 +188,11 @@
 		];
 
 		shellAliases = {
-			update = "sudo nixos-rebuild switch --flake ~/nixos";
+			update = "sudo nixos-rebuild switch --flake ~/nixos --impure";
 			update-flake = "nix flake update --flake ~/nixos";
       update-gc = "nix-env --delete-generations old --profile /home/axolt/.local/state/nix/profiles/home-manager && nix-env --delete-generations old --profile /home/axolt/.local/state/nix/profiles/profile && sudo sh -c 'nix-env --delete-generations old --profile /nix/var/nix/profiles/system && nix-collect-garbage -d'";
-      dserver = "sudo ip addr add REDACTED_IP/32 dev lo ; ssh -L REDACTED_IP:4445:REDACTED_IP:4445 sia-remoto";
 		};
 	};
-
-	# GIT =-------------------------------------------------=
-  programs.git = {
-    enable = true;
-    settings = {
-      init.defaultBranch = "main";
-      user.name = "darshanperez";
-      user.email = "darshan.dev@proton.me";
-    };
-  };
-
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
-    settings = {
-      "github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/id_ed25519";
-      };
-
-      "sia" = {
-        hostname = "REDACTED_IP";
-        user = "darsh";
-        port = 22;
-        identitiesOnly = true;
-        IPQoS = "none";
-        ObscureKeystrokeTiming = "no";
-        identityFile = "~/.ssh/ifc-server";
-      };
-
-      "babel" = {
-        hostname = "REDACTED_IP";
-        user = "dash";
-        port = 22;
-        identityFile = "~/.ssh/ifc-server";
-      };
-    
-      "hades" = {
-        hostname = "REDACTED_IP";
-        user = "aaronl";
-        port = 22;
-        identityFile = "~/.ssh/ifc-server";
-      };
-
-      "windows-vpn" = {
-        hostname = "REDACTED_IP";
-        user = "darsh";
-        identityFile = "~/.ssh/ifc-server";
-      };
-
-      "sia-remoto" = {
-        hostname = "REDACTED_IP";
-        user = "darsh";
-        port = 22;
-        ProxyJump = "windows-vpn";
-        identityFile = "~/.ssh/ifc-server";
-      };
-
-      "kali" = {
-        hostname = "REDACTED_IP";
-        user = "axolt";
-      };
-
-      "platy-local" = {
-        hostname = "REDACTED_IP";
-        user = "dash";
-        identityFile = "~/.ssh/platy";
-        identitiesOnly = true;
-        addKeysToAgent = true;
-      };
-
-      "platy-ai" = {
-        hostname = "REDACTED_HOST";
-        user = "dash";
-        identityFile = "~/.ssh/platy";
-        identitiesOnly = true;
-        addKeysToAgent = true;
-      };
-    };
-  };
 
   # THEMES =------------------------------------------------=
   gtk = {
