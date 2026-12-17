@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "opencode";
+  system.nixos.label = "opencode-unstable";
 # ======================
 
   imports =

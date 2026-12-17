@@ -160,7 +160,9 @@
 			source ~/.p10k.zsh
 			zstyle ':completion:*' matcher-list 'r:|=l'
 			export PATH="$HOME/.cargo/bin:$PATH"
-
+			export OPENCODE_DISABLE_AUTOUPDATE=1
+			export OPENCODE_DISABLE_LSP_DOWNLOAD=1
+			export OPENCODE_DISABLE_MODELS_FETCH=1
 
       # teclas para q funke ctrl + izq y ctr + delete
 			[[ -r /etc/zinputrc ]] && source /etc/zinputrc
