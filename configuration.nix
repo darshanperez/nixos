@@ -9,7 +9,7 @@
 # CHAGE LABEL! #
 ################
 # =======================
-  system.nixos.label = "opencode-unstable";
+  system.nixos.label = "tailscale-no-logs";
 # ======================
 
   imports =
@@ -137,7 +137,10 @@
   services.gnome.gnome-keyring.enable = true;
 
 # Tiailscale
-  services.tailscale.enable = true;
+  services.tailscale = {
+    enable = true;
+    disableUpstreamLogging = true;
+  };
 
 # LocalSend
   programs.localsend.enable = true; 
